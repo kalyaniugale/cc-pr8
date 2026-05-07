@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Firebase Authentication App</title>
+</head>
+
+<body>
+
+  <h2>Firebase Authentication Demo</h2>
+
+  <input type="email" id="email" placeholder="Enter Email">
+  <br><br>
+
+  <input type="password" id="password" placeholder="Enter Password">
+  <br><br>
+
+  <button onclick="signup()">Sign Up</button>
+
+  <button onclick="login()">Login</button>
+
+  <p id="message"></p>
+
+  <script type="module">
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+    const firebaseConfig = {
+
+      apiKey: "API_KEY",
+
+      authDomain: "gen-lang-client-0021038373.firebaseapp.com",
+
+      projectId: "gen-lang-client-0021038373",
+
+      storageBucket: "gen-lang-client-0021038373.firebasestorage.app",
+
+      messagingSenderId: "171989263087",
+
+      appId: "1:171989263087:web:2e27f6d701412b2b42311a"
+
+    };
+
+
+    const app = initializeApp(firebaseConfig);
+
+    const auth = getAuth(app);
+
+
+    window.signup = function () {
+
+      const email = document.getElementById("email").value;
+
+      const password = document.getElementById("password").value;
+
+      createUserWithEmailAndPassword(auth, email, password)
+
+        .then(() => {
+
+          document.getElementById("message").innerHTML = "Signup Successful";
+
+        })
+
+        .catch((error) => {
+
+          document.getElementById("message").innerHTML = error.message;
+
+        });
+
+    }
+
+
+    window.login = function () {
+
+      const email = document.getElementById("email").value;
+
+      const password = document.getElementById("password").value;
+
+      signInWithEmailAndPassword(auth, email, password)
+
+        .then(() => {
+
+          document.getElementById("message").innerHTML = "Login Successful";
+
+        })
+
+        .catch((error) => {
+
+          document.getElementById("message").innerHTML = error.message;
+
+        });
+
+    }
+
+  </script>
+
+</body>
+
+</html>
